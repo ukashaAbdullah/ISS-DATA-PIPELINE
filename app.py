@@ -100,7 +100,7 @@ HERO_HTML = """<!DOCTYPE html>
     }
     .team-tag {
       font-size: 12px;
-      color: #94a3b8;
+      color: #cbd5e1;
       letter-spacing: 0.03em;
     }
     h1 {
@@ -205,7 +205,7 @@ HERO_HTML = """<!DOCTYPE html>
 </body>
 </html>"""
 
-# Dark mission-control styling (includes .stApp fallback in case .streamlit/config.toml is skipped)
+# Dark mission-control styling with high-contrast text overrides
 st.markdown(
     """
     <style>
@@ -221,6 +221,17 @@ st.markdown(
         padding-bottom: 2.2rem;
         max-width: 1320px;
       }
+      /* General headings & markdown text */
+      .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+      .stMarkdown, .stMarkdown p, .stMarkdown li {
+        color: #f1f5f9 !important;
+      }
+      /* Captions */
+      div[data-testid="stCaptionContainer"],
+      div[data-testid="stCaptionContainer"] p {
+        color: #cbd5e1 !important;
+      }
+      /* Metric Cards */
       div[data-testid="stMetric"] {
         background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(17, 28, 56, 0.72));
         border: 1px solid rgba(56, 189, 248, 0.28);
@@ -228,9 +239,10 @@ st.markdown(
         padding: 14px 18px;
         box-shadow: 0 6px 20px rgba(2, 6, 23, 0.35);
       }
-      div[data-testid="stMetric"] label {
-        color: #94a3b8 !important;
-        font-size: 0.82rem !important;
+      div[data-testid="stMetric"] label,
+      div[data-testid="stMetric"] label p {
+        color: #cbd5e1 !important;
+        font-size: 0.84rem !important;
         letter-spacing: 0.03em;
       }
       div[data-testid="stMetricValue"] {
@@ -240,15 +252,67 @@ st.markdown(
       div[data-testid="stMetricDelta"] svg {
         display: none;
       }
+      /* Tabs - clearly visible unselected, hover, and active states */
       button[data-baseweb="tab"] {
-        font-size: 0.94rem;
+        font-size: 0.95rem;
         font-weight: 600;
         padding: 10px 18px;
+        color: #cbd5e1 !important;
       }
+      button[data-baseweb="tab"] p,
+      button[data-baseweb="tab"] div {
+        color: #cbd5e1 !important;
+      }
+      button[data-baseweb="tab"]:hover,
+      button[data-baseweb="tab"]:hover p,
+      button[data-baseweb="tab"]:hover div {
+        color: #38bdf8 !important;
+      }
+      button[data-baseweb="tab"][aria-selected="true"],
+      button[data-baseweb="tab"][aria-selected="true"] p,
+      button[data-baseweb="tab"][aria-selected="true"] div {
+        color: #38bdf8 !important;
+      }
+      div[data-baseweb="tab-highlight"] {
+        background-color: #38bdf8 !important;
+      }
+      div[data-baseweb="tab-border"] {
+        background-color: rgba(148, 163, 184, 0.25) !important;
+      }
+      /* Radio buttons & Checkboxes */
+      div[data-testid="stRadio"] label,
+      div[data-testid="stRadio"] label p,
+      div[data-testid="stRadio"] div[role="radiogroup"] p,
+      div[data-testid="stCheckbox"] label,
+      div[data-testid="stCheckbox"] label p {
+        color: #e2e8f0 !important;
+      }
+      /* Multiselect label */
+      div[data-testid="stMultiSelect"] label,
+      div[data-testid="stMultiSelect"] label p {
+        color: #e2e8f0 !important;
+      }
+      /* Expanders */
       div[data-testid="stExpander"] {
         border: 1px solid rgba(56, 189, 248, 0.22);
         border-radius: 12px;
         background: rgba(15, 23, 42, 0.45);
+      }
+      div[data-testid="stExpander"] summary,
+      div[data-testid="stExpander"] summary p {
+        color: #e2e8f0 !important;
+      }
+      /* Secondary & Download buttons */
+      button[kind="secondary"],
+      div[data-testid="stDownloadButton"] button {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+      }
+      button[kind="secondary"]:hover,
+      div[data-testid="stDownloadButton"] button:hover {
+        border-color: #38bdf8 !important;
+        color: #38bdf8 !important;
       }
     </style>
     """,
@@ -626,16 +690,16 @@ with tab_docs:
 
         ### Storage Target
         Validated records are loaded into a local **SQLite** database (`iss_data.db`) across four indexed tables:
-        - `positions`: Deduplicated timestamped ISS coordinates (`UNIQUE timestamp`).
-        - `crew`: Latest active astronaut manifest with `fetched_at` UTC metadata.
-        - `crew_history`: Snapshot counts per spacecraft for longitudinal tracking.
-        - `etl_runs`: Pipeline observability log capturing run status, API latency (ms), and error messages.
+- `positions`: Deduplicated timestamped ISS coordinates (`UNIQUE timestamp`).
+- `crew`: Latest active astronaut manifest with `fetched_at` UTC metadata.
+- `crew_history`: Snapshot counts per spacecraft for longitudinal tracking.
+- `etl_runs`: Pipeline observability log capturing run status, API latency (ms), and error messages.
 
         ### Structured EDA Performed
-        1. **Geospatial Trajectory & Coverage:** Flat/3D globe mapping with ±180° antimeridian break handling, hemisphere quadrants, and latitude-band distribution.
-        2. **Orbital Speed & Gap Auditing:** Haversine ground-track speed (excluding gaps < 8s or > 5 min), 3-point moving average, and histogram/box-plot outlier inspection.
-        3. **Data Quality Verification:** Null checks, duplicate timestamp audits, and API-reported vs unique crew count reconciliation.
-        4. **Crew Analytics:** Spacecraft breakdown and longitudinal crew snapshot history.
+1. **Geospatial Trajectory & Coverage:** Flat/3D globe mapping with ±180° antimeridian break handling, hemisphere quadrants, and latitude-band distribution.
+2. **Orbital Speed & Gap Auditing:** Haversine ground-track speed (excluding gaps < 8s or > 5 min), 3-point moving average, and histogram/box-plot outlier inspection.
+3. **Data Quality Verification:** Null checks, duplicate timestamp audits, and API-reported vs unique crew count reconciliation.
+4. **Crew Analytics:** Spacecraft breakdown and longitudinal crew snapshot history.
         """
     )
 

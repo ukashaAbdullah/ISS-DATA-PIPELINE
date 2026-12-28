@@ -33,7 +33,7 @@ HERO_HTML = """<!DOCTYPE html>
       padding: 4px 2px 6px 2px;
       background: transparent;
       font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #f8fafc;
+      color: #ffffff;
       overflow: hidden;
     }
     .hero {
@@ -100,7 +100,7 @@ HERO_HTML = """<!DOCTYPE html>
     }
     .team-tag {
       font-size: 12px;
-      color: #cbd5e1;
+      color: #e2e8f0;
       letter-spacing: 0.03em;
     }
     h1 {
@@ -116,7 +116,7 @@ HERO_HTML = """<!DOCTYPE html>
       margin: 0 0 14px 0;
       font-size: 13.5px;
       line-height: 1.5;
-      color: #cbd5e1;
+      color: #e2e8f0;
     }
     .badges {
       display: flex;
@@ -205,13 +205,13 @@ HERO_HTML = """<!DOCTYPE html>
 </body>
 </html>"""
 
-# Dark mission-control styling with high-contrast text overrides
+# Dark mission-control styling with crisp white text everywhere
 st.markdown(
     """
     <style>
       .stApp {
         background-color: #060b19;
-        color: #f1f5f9;
+        color: #ffffff;
       }
       header[data-testid="stHeader"] {
         background: #060b19;
@@ -224,12 +224,12 @@ st.markdown(
       /* General headings & markdown text */
       .stApp h1, .stApp h2, .stApp h3, .stApp h4,
       .stMarkdown, .stMarkdown p, .stMarkdown li {
-        color: #f1f5f9 !important;
+        color: #ffffff !important;
       }
       /* Captions */
       div[data-testid="stCaptionContainer"],
-      div[data-testid="stCaptionContainer"] p {
-        color: #cbd5e1 !important;
+      div[data-testid="stCaptionContainer"] * {
+        color: #e2e8f0 !important;
       }
       /* Metric Cards */
       div[data-testid="stMetric"] {
@@ -240,57 +240,58 @@ st.markdown(
         box-shadow: 0 6px 20px rgba(2, 6, 23, 0.35);
       }
       div[data-testid="stMetric"] label,
-      div[data-testid="stMetric"] label p {
-        color: #cbd5e1 !important;
+      div[data-testid="stMetric"] label * {
+        color: #e2e8f0 !important;
         font-size: 0.84rem !important;
         letter-spacing: 0.03em;
       }
-      div[data-testid="stMetricValue"] {
-        color: #f8fafc !important;
+      div[data-testid="stMetricValue"],
+      div[data-testid="stMetricValue"] * {
+        color: #ffffff !important;
         font-weight: 700 !important;
       }
       div[data-testid="stMetricDelta"] svg {
         display: none;
       }
-      /* Tabs - clearly visible unselected, hover, and active states */
-      button[data-baseweb="tab"] {
-        font-size: 0.95rem;
-        font-weight: 600;
-        padding: 10px 18px;
-        color: #cbd5e1 !important;
+      /* Tabs - Force crisp white for unselected, cyan for hover/active */
+      div[data-testid="stTabs"] button,
+      div[data-testid="stTabs"] button *,
+      button[role="tab"],
+      button[role="tab"] *,
+      button[data-baseweb="tab"],
+      button[data-baseweb="tab"] * {
+        color: #ffffff !important;
+        opacity: 1 !important;
+        font-size: 0.95rem !important;
+        font-weight: 600 !important;
       }
-      button[data-baseweb="tab"] p,
-      button[data-baseweb="tab"] div {
-        color: #cbd5e1 !important;
-      }
-      button[data-baseweb="tab"]:hover,
-      button[data-baseweb="tab"]:hover p,
-      button[data-baseweb="tab"]:hover div {
+      div[data-testid="stTabs"] button:hover,
+      div[data-testid="stTabs"] button:hover *,
+      button[role="tab"]:hover,
+      button[role="tab"]:hover * {
         color: #38bdf8 !important;
       }
-      button[data-baseweb="tab"][aria-selected="true"],
-      button[data-baseweb="tab"][aria-selected="true"] p,
-      button[data-baseweb="tab"][aria-selected="true"] div {
+      div[data-testid="stTabs"] button[aria-selected="true"],
+      div[data-testid="stTabs"] button[aria-selected="true"] *,
+      button[role="tab"][aria-selected="true"],
+      button[role="tab"][aria-selected="true"] * {
         color: #38bdf8 !important;
       }
       div[data-baseweb="tab-highlight"] {
         background-color: #38bdf8 !important;
       }
       div[data-baseweb="tab-border"] {
-        background-color: rgba(148, 163, 184, 0.25) !important;
+        background-color: rgba(148, 163, 184, 0.30) !important;
       }
       /* Radio buttons & Checkboxes */
-      div[data-testid="stRadio"] label,
-      div[data-testid="stRadio"] label p,
-      div[data-testid="stRadio"] div[role="radiogroup"] p,
-      div[data-testid="stCheckbox"] label,
-      div[data-testid="stCheckbox"] label p {
-        color: #e2e8f0 !important;
+      div[data-testid="stRadio"] *,
+      div[data-testid="stCheckbox"] * {
+        color: #ffffff !important;
       }
       /* Multiselect label */
       div[data-testid="stMultiSelect"] label,
-      div[data-testid="stMultiSelect"] label p {
-        color: #e2e8f0 !important;
+      div[data-testid="stMultiSelect"] label * {
+        color: #ffffff !important;
       }
       /* Expanders */
       div[data-testid="stExpander"] {
@@ -299,14 +300,14 @@ st.markdown(
         background: rgba(15, 23, 42, 0.45);
       }
       div[data-testid="stExpander"] summary,
-      div[data-testid="stExpander"] summary p {
-        color: #e2e8f0 !important;
+      div[data-testid="stExpander"] summary * {
+        color: #ffffff !important;
       }
       /* Secondary & Download buttons */
       button[kind="secondary"],
       div[data-testid="stDownloadButton"] button {
         background-color: #1e293b !important;
-        color: #f8fafc !important;
+        color: #ffffff !important;
         border: 1px solid rgba(56, 189, 248, 0.35) !important;
       }
       button[kind="secondary"]:hover,
@@ -318,6 +319,31 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+# Shared high-contrast Plotly styling helper
+def style_plotly_dark(fig, height=300, show_legend=True):
+    fig.update_layout(
+        height=height,
+        showlegend=show_legend,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(15,23,42,0.5)",
+        font=dict(color="#ffffff", size=12),
+        legend=dict(
+            font=dict(color="#ffffff"),
+            title_font=dict(color="#ffffff"),
+        ),
+        xaxis=dict(
+            tickfont=dict(color="#ffffff"),
+            title_font=dict(color="#ffffff"),
+            gridcolor="rgba(148,163,184,0.16)",
+        ),
+        yaxis=dict(
+            tickfont=dict(color="#ffffff"),
+            title_font=dict(color="#ffffff"),
+            gridcolor="rgba(148,163,184,0.16)",
+        ),
+    )
+    return fig
 
 # Render inline hero banner
 st.components.v1.html(HERO_HTML, height=225, scrolling=False)
@@ -484,10 +510,11 @@ with tab_map:
         height=430,
         margin=dict(l=0, r=0, t=8, b=0),
         paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#ffffff"),
         uirevision="iss-map-state",
-        legend=dict(orientation="h", y=1.02, x=0, font=dict(color="#e2e8f0")),
+        legend=dict(orientation="h", y=1.02, x=0, font=dict(color="#ffffff")),
     )
-    st.plotly_chart(fig_map, use_container_width=True)
+    st.plotly_chart(fig_map, use_container_width=True, theme=None)
 
     st.subheader("Ground-Track Speed & 3-Point Moving Average")
     speed_data = df.dropna(subset=["speed_kmh"])
@@ -505,16 +532,12 @@ with tab_map:
             "speed_ma3": "3-Point Moving Avg",
         }
         fig_spd.for_each_trace(lambda t: t.update(name=trace_labels.get(t.name, t.name)))
+        style_plotly_dark(fig_spd, height=300, show_legend=True)
         fig_spd.update_layout(
-            height=300,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(15,23,42,0.5)",
-            font=dict(color="#e2e8f0"),
-            legend=dict(orientation="h", y=1.08, x=0),
-            xaxis=dict(showgrid=False),
-            yaxis=dict(gridcolor="rgba(148,163,184,0.16)"),
+            legend=dict(orientation="h", y=1.12, x=0, font=dict(color="#ffffff"), title_font=dict(color="#ffffff")),
+            xaxis=dict(showgrid=False, tickfont=dict(color="#ffffff"), title_font=dict(color="#ffffff")),
         )
-        st.plotly_chart(fig_spd, use_container_width=True)
+        st.plotly_chart(fig_spd, use_container_width=True, theme=None)
     else:
         st.caption(
             f"Record at least 2 points spaced {MIN_SPEED_GAP_SEC}s to {MAX_SPEED_GAP_SEC // 60} min apart "
@@ -551,14 +574,9 @@ with tab_eda:
             color="quadrant",
             color_discrete_sequence=["#38bdf8", "#818cf8", "#2dd4bf", "#fb7185"],
         )
-        fig_hemi.update_layout(
-            showlegend=False,
-            height=300,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(15,23,42,0.45)",
-            font=dict(color="#e2e8f0"),
-        )
-        st.plotly_chart(fig_hemi, use_container_width=True)
+        fig_hemi.update_traces(textfont=dict(color="#ffffff"))
+        style_plotly_dark(fig_hemi, height=300, show_legend=False)
+        st.plotly_chart(fig_hemi, use_container_width=True, theme=None)
 
     with e2:
         st.subheader("Latitude Band Coverage")
@@ -572,14 +590,9 @@ with tab_eda:
             color="band",
             color_discrete_sequence=["#22d3ee", "#6366f1", "#f472b6"],
         )
-        fig_band.update_layout(
-            showlegend=False,
-            height=300,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(15,23,42,0.45)",
-            font=dict(color="#e2e8f0"),
-        )
-        st.plotly_chart(fig_band, use_container_width=True)
+        fig_band.update_traces(textfont=dict(color="#ffffff"))
+        style_plotly_dark(fig_band, height=300, show_legend=False)
+        st.plotly_chart(fig_band, use_container_width=True, theme=None)
 
     st.subheader("Ground-Track Speed Distribution (Outlier Check)")
     if not valid_speeds.empty:
@@ -591,13 +604,8 @@ with tab_eda:
             color_discrete_sequence=["#38bdf8"],
             labels={"speed_kmh": "Ground-Track Speed (km/h)"},
         )
-        fig_hist.update_layout(
-            height=300,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(15,23,42,0.45)",
-            font=dict(color="#e2e8f0"),
-        )
-        st.plotly_chart(fig_hist, use_container_width=True)
+        style_plotly_dark(fig_hist, height=300, show_legend=False)
+        st.plotly_chart(fig_hist, use_container_width=True, theme=None)
     else:
         st.caption(
             f"Collect multiple points spaced {MIN_SPEED_GAP_SEC}s to {MAX_SPEED_GAP_SEC // 60} min apart "
@@ -635,14 +643,9 @@ with tab_crew:
             color="craft",
             color_discrete_sequence=["#38bdf8", "#a78bfa", "#34d399"],
         )
-        fig_crew.update_layout(
-            showlegend=False,
-            height=290,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(15,23,42,0.45)",
-            font=dict(color="#e2e8f0"),
-        )
-        st.plotly_chart(fig_crew, use_container_width=True)
+        fig_crew.update_traces(textfont=dict(color="#ffffff"))
+        style_plotly_dark(fig_crew, height=290, show_legend=False)
+        st.plotly_chart(fig_crew, use_container_width=True, theme=None)
 
         selected_crafts = st.multiselect(
             "Filter by Spacecraft",
@@ -671,13 +674,8 @@ with tab_crew:
             color="craft",
             markers=True,
         )
-        fig_hist_crew.update_layout(
-            height=280,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(15,23,42,0.45)",
-            font=dict(color="#e2e8f0"),
-        )
-        st.plotly_chart(fig_hist_crew, use_container_width=True)
+        style_plotly_dark(fig_hist_crew, height=280, show_legend=True)
+        st.plotly_chart(fig_hist_crew, use_container_width=True, theme=None)
 
 # ── TAB 4: PIPELINE DOCS & BENCHMARK OBSERVABILITY ───────────────────────────
 with tab_docs:

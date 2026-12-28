@@ -29,7 +29,7 @@ The HTML/CSS hero banner is embedded directly inside `app.py` (no separate `inde
 └── README.md
 ```
 
-## 3. Run Locally
+## 3.. Run Locally
 
 ```bash
 pip install -r requirements.txt
@@ -41,4 +41,4 @@ streamlit run app.py
 1. Unzip this archive and push all files (including `.streamlit/config.toml`) to the root of your GitHub repository.
 2. Open **share.streamlit.io** -> **Create app** -> select your repository and branch (`main`).
 3. Set **Main file path** to `app.py` and click **Deploy**.
-4. Once live, click **Collect 5 Points (5s apart)** to populate your orbital path, speed chart, and EDA tabs.
+4. Once live, click **Collect 5 Points (5s apart)** to populate your orbital path, speed chart, and EDA tabs.    
